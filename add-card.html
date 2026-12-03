@@ -2,422 +2,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Card - CardHub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Card - CardHub</title>
+<link rel="stylesheet" href="css/style.css">
 
-    <link rel="stylesheet" href="css/style.css">
+<style>
+:root {
+    --sidebar-width:244px;
+    --primary:#6040d5;
+    --primary-light:#f1edff;
+    --text:#191833;
+    --muted:#77758c;
+    --border:#e5e2f0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0!important;
+    background:#f7f7fc;
+    font-family:Inter,Arial,sans-serif;
+}
+nav.bottom-navigation{
+    position:fixed!important;
+    inset:0 auto 0 0!important;
+    width:var(--sidebar-width)!important;
+    height:100vh!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:8px!important;
+    padding:92px 14px 20px!important;
+    overflow-y:auto!important;
+    background:linear-gradient(180deg,#111b50,#28136e)!important;
+    border:0!important;
+    border-radius:0!important;
+    z-index:10000!important;
+}
+nav.bottom-navigation::before{
+    content:"🟣 CardHub";
+    position:absolute;top:24px;left:24px;
+    color:white;font-size:23px;font-weight:800;
+}
+nav.bottom-navigation>a.nav-item{
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;gap:14px!important;
+    width:100%!important;padding:15px 14px!important;
+    margin:0!important;color:#f5f5ff!important;
+    text-decoration:none!important;border-radius:13px!important;
+}
+nav.bottom-navigation>a.nav-item span{
+    width:24px;font-size:19px;text-align:center;
+}
+nav.bottom-navigation>a.nav-item p{
+    display:block!important;margin:0!important;font-size:14px!important;
+}
+nav.bottom-navigation>a.nav-item.active{
+    background:linear-gradient(135deg,#6942ff,#4930ed)!important;
+    color:white!important;
+}
+#cardhubSidebarToggle{
+    position:fixed;z-index:10002;left:205px;top:18px;
+    width:26px;height:26px;border:1px solid #ffffff55;
+    border-radius:7px;color:white;background:#ffffff20;cursor:pointer;
+}
+body.ch-compact{--sidebar-width:78px}
+body.ch-compact nav.bottom-navigation{padding:92px 10px 20px!important}
+body.ch-compact nav.bottom-navigation::before{content:"C";left:25px}
+body.ch-compact nav.bottom-navigation>a.nav-item{
+    justify-content:center!important;padding:15px 5px!important;
+}
+body.ch-compact nav.bottom-navigation>a.nav-item p{display:none!important}
+body.ch-compact #cardhubSidebarToggle{left:47px}
 
-    <style>
-        :root {
-            --ch-sidebar-width: 244px;
-            --primary: #6040d5;
-            --primary-light: #f1edff;
-            --text: #191833;
-            --muted: #77758c;
-            --border: #e5e2f0;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0 !important;
-            background: #f7f7fc;
-            font-family: Inter, Arial, sans-serif;
-        }
-
-        nav.bottom-navigation {
-            position: fixed !important;
-            inset: 0 auto 0 0 !important;
-            width: var(--ch-sidebar-width) !important;
-            height: 100vh !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            justify-content: flex-start !important;
-            gap: 8px !important;
-            padding: 92px 14px 20px !important;
-            overflow-y: auto !important;
-            background: linear-gradient(180deg,#111b50,#28136e) !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            z-index: 10000 !important;
-        }
-
-        nav.bottom-navigation::before {
-            content: "🟣 CardHub";
-            position: absolute;
-            top: 24px;
-            left: 24px;
-            color: white;
-            font-size: 23px;
-            font-weight: 800;
-        }
-
-        nav.bottom-navigation > a.nav-item {
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            justify-content: flex-start !important;
-            gap: 14px !important;
-            width: 100% !important;
-            padding: 15px 14px !important;
-            margin: 0 !important;
-            color: #f5f5ff !important;
-            text-decoration: none !important;
-            border-radius: 13px !important;
-        }
-
-        nav.bottom-navigation > a.nav-item span {
-            width: 24px !important;
-            font-size: 19px !important;
-            text-align: center;
-        }
-
-        nav.bottom-navigation > a.nav-item p {
-            display: block !important;
-            margin: 0 !important;
-            font-size: 14px !important;
-        }
-
-        nav.bottom-navigation > a.nav-item.active {
-            background: linear-gradient(135deg,#6942ff,#4930ed) !important;
-            color: white !important;
-        }
-
-        #cardhubSidebarToggle {
-            position: fixed;
-            z-index: 10002;
-            left: 205px;
-            top: 18px;
-            width: 26px;
-            height: 26px;
-            border: 1px solid #ffffff55;
-            border-radius: 7px;
-            color: white;
-            background: #ffffff20;
-            cursor: pointer;
-        }
-
-        body.ch-compact { --ch-sidebar-width: 78px; }
-
-        body.ch-compact nav.bottom-navigation {
-            padding: 92px 10px 20px !important;
-        }
-
-        body.ch-compact nav.bottom-navigation::before {
-            content: "C";
-            left: 25px;
-        }
-
-        body.ch-compact nav.bottom-navigation > a.nav-item {
-            justify-content: center !important;
-            padding: 15px 5px !important;
-        }
-
-        body.ch-compact nav.bottom-navigation > a.nav-item p {
-            display: none !important;
-        }
-
-        body.ch-compact #cardhubSidebarToggle { left: 47px; }
-
-        main.dashboard {
-            margin-left: var(--ch-sidebar-width) !important;
-            width: calc(100% - var(--ch-sidebar-width)) !important;
-            max-width: none !important;
-            min-height: 100vh;
-            padding: 30px !important;
-            box-sizing: border-box;
-            transition: margin-left .2s,width .2s;
-        }
-
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1050px;
-            margin-bottom: 28px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .welcome-text {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .dashboard-header h1 {
-            margin: 6px 0 0;
-            color: var(--text);
-            font-size: 30px;
-        }
-
-        .back-button {
-            width: 44px;
-            height: 44px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: white;
-            cursor: pointer;
-            font-size: 20px;
-        }
-
-        .page-section {
-            max-width: 1050px;
-            margin-bottom: 30px;
-        }
-
-        .section-heading {
-            margin-bottom: 16px;
-        }
-
-        .section-heading h2 {
-            margin: 0 0 6px;
-            color: #30264f;
-            font-size: 21px;
-        }
-
-        .section-heading p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(4,minmax(0,1fr));
-            gap: 14px;
-        }
-
-        .category-card {
-            min-height: 125px;
-            padding: 18px;
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            background: white;
-            text-align: left;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .category-card:hover,
-        .category-card.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            transform: translateY(-2px);
-        }
-
-        .category-icon {
-            display: block;
-            margin-bottom: 12px;
-            font-size: 27px;
-        }
-
-        .category-card strong {
-            display: block;
-            color: var(--text);
-            font-size: 14px;
-        }
-
-        .category-card small {
-            display: block;
-            margin-top: 5px;
-            color: var(--muted);
-        }
-
-        .template-panel,
-        .form-panel {
-            display: none;
-            padding: 22px;
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            background: white;
-            box-shadow: 0 7px 22px #21174709;
-        }
-
-        .template-panel.visible,
-        .form-panel.visible {
-            display: block;
-        }
-
-        .template-grid {
-            display: grid;
-            grid-template-columns: repeat(5,minmax(0,1fr));
-            gap: 12px;
-        }
-
-        .template-button {
-            min-height: 75px;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: white;
-            color: var(--text);
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .template-button:hover,
-        .template-button.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .template-button strong {
-            display: block;
-            font-size: 13px;
-        }
-
-        .template-button small {
-            display: block;
-            margin-top: 6px;
-            color: var(--muted);
-        }
-
-        .add-card-form .form-group {
-            margin-bottom: 17px;
-        }
-
-        .add-card-form label {
-            display: block;
-            margin-bottom: 7px;
-            color: #302b4b;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .add-card-form input,
-        .add-card-form select,
-        .add-card-form textarea {
-            display: block;
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #dedcf0;
-            border-radius: 11px;
-            background: white;
-            color: var(--text);
-            font: 14px Inter,Arial,sans-serif;
-            outline: none;
-        }
-
-        .add-card-form input,
-        .add-card-form select {
-            height: 46px;
-        }
-
-        .add-card-form textarea {
-            min-height: 90px;
-            resize: vertical;
-        }
-
-        .add-card-form input:focus,
-        .add-card-form select:focus,
-        .add-card-form textarea:focus {
-            border-color: #8767e9;
-            box-shadow: 0 0 0 4px #7954df18;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .form-buttons {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-top: 10px;
-        }
-
-        .cancel-button,
-        .save-card-button {
-            min-height: 45px;
-            padding: 0 22px;
-            border-radius: 11px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .cancel-button {
-            border: 1px solid var(--border);
-            background: white;
-            color: var(--text);
-        }
-
-        .save-card-button {
-            border: 0;
-            background: linear-gradient(100deg,#5630c4,#7952e4);
-            color: white;
-        }
-
-        .save-card-button:disabled {
-            opacity: .6;
-            cursor: not-allowed;
-        }
-
-        .security-note {
-            margin: 0 0 18px;
-            padding: 12px;
-            border-radius: 10px;
-            background: #f5f2ff;
-            color: #59469b;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .message {
-            display: none;
-            margin-bottom: 18px;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 13px;
-        }
-
-        .message.visible { display: block; }
-        .message.error { background: #fff0f0; color: #a52c2c; }
-        .message.success { background: #edfff3; color: #16723a; }
-
-        @media(max-width:950px) {
-            .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-            .template-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-        }
-
-        @media(max-width:700px) {
-            main.dashboard { padding: 20px 14px 32px !important; }
-            .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-            .template-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-            .form-row { grid-template-columns: 1fr; gap: 0; }
-            .form-buttons { flex-direction: column-reverse; }
-            .form-buttons button { width: 100%; }
-        }
-
-        @media(max-width:760px) {
-            main.dashboard { margin-left: var(--ch-sidebar-width) !important; }
-            nav.bottom-navigation { width: 200px !important; }
-            body { --ch-sidebar-width: 200px; }
-            body.ch-compact { --ch-sidebar-width: 70px; }
-            #cardhubSidebarToggle { left: 165px; }
-            body.ch-compact #cardhubSidebarToggle { left: 40px; }
-        }
-    </style>
+main.dashboard{
+    margin-left:var(--sidebar-width)!important;
+    width:calc(100% - var(--sidebar-width))!important;
+    max-width:none!important;min-height:100vh;
+    padding:30px!important;transition:.2s;
+}
+.dashboard-header{
+    display:flex;justify-content:space-between;align-items:center;
+    max-width:1100px;margin-bottom:28px;padding-bottom:18px;
+    border-bottom:1px solid var(--border);
+}
+.welcome-text{margin:0;color:var(--muted);font-size:14px}
+.dashboard-header h1{margin:6px 0 0;color:var(--text);font-size:30px}
+.back-button{
+    width:44px;height:44px;border:1px solid var(--border);
+    border-radius:12px;background:white;cursor:pointer;font-size:20px;
+}
+.page-section{max-width:1100px;margin-bottom:30px}
+.section-heading{margin-bottom:16px}
+.section-heading h2{margin:0 0 6px;color:#30264f;font-size:21px}
+.section-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.category-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+}
+.category-card{
+    min-height:125px;padding:18px;border:1px solid var(--border);
+    border-radius:15px;background:white;text-align:left;cursor:pointer;
+    transition:.2s;
+}
+.category-card:hover,.category-card.selected{
+    border-color:var(--primary);background:var(--primary-light);
+    transform:translateY(-2px);
+}
+.category-icon{display:block;margin-bottom:12px;font-size:27px}
+.category-card strong{display:block;color:var(--text);font-size:14px}
+.category-card small{display:block;margin-top:5px;color:var(--muted)}
+.template-panel,.form-panel{
+    display:none;padding:22px;border:1px solid var(--border);
+    border-radius:17px;background:white;box-shadow:0 7px 22px #21174709;
+}
+.template-panel.visible,.form-panel.visible{display:block}
+.template-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.catalogue-item{
+    padding:14px;border:1px solid var(--border);
+    border-radius:12px;background:white;
+}
+.catalogue-item h3{margin:0 0 7px;font-size:14px;color:var(--text)}
+.catalogue-item p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.5}
+.catalogue-item button{
+    width:100%;padding:10px;border:1px solid var(--border);
+    border-radius:9px;background:white;cursor:pointer;font-weight:700;
+}
+.catalogue-item button:hover,.catalogue-item button.selected{
+    border-color:var(--primary);background:var(--primary-light);
+}
+.catalogue-item a{
+    display:inline-block;margin-top:10px;color:#6040d5;
+    font-size:12px;text-decoration:none;
+}
+.catalogue-item a:hover{text-decoration:underline}
+.add-card-form .form-group{margin-bottom:17px}
+.add-card-form label{
+    display:block;margin-bottom:7px;color:#302b4b;
+    font-size:13px;font-weight:700;
+}
+.add-card-form input,.add-card-form select,.add-card-form textarea{
+    display:block;width:100%;padding:12px 14px;
+    border:1px solid #dedcf0;border-radius:11px;
+    background:white;color:var(--text);font:14px Inter,Arial,sans-serif;
+}
+.add-card-form input,.add-card-form select{height:46px}
+.add-card-form textarea{min-height:90px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-buttons{display:flex;justify-content:flex-end;gap:12px;margin-top:10px}
+.cancel-button,.save-card-button{
+    min-height:45px;padding:0 22px;border-radius:11px;
+    font-size:14px;font-weight:700;cursor:pointer;
+}
+.cancel-button{border:1px solid var(--border);background:white;color:var(--text)}
+.save-card-button{border:0;background:linear-gradient(100deg,#5630c4,#7952e4);color:white}
+.save-card-button:disabled{opacity:.6;cursor:not-allowed}
+.security-note{
+    margin:0 0 18px;padding:12px;border-radius:10px;
+    background:#f5f2ff;color:#59469b;font-size:12px;line-height:1.5;
+}
+.message{display:none;margin-bottom:18px;padding:12px;border-radius:10px;font-size:13px}
+.message.visible{display:block}
+.message.error{background:#fff0f0;color:#a52c2c}
+.message.success{background:#edfff3;color:#16723a}
+@media(max-width:950px){
+    .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+    main.dashboard{padding:20px 14px 32px!important}
+    .form-row{grid-template-columns:1fr;gap:0}
+    .form-buttons{flex-direction:column-reverse}
+    .form-buttons button{width:100%}
+}
+@media(max-width:760px){
+    main.dashboard{margin-left:var(--sidebar-width)!important}
+    nav.bottom-navigation{width:200px!important}
+    body{--sidebar-width:200px}
+    body.ch-compact{--sidebar-width:70px}
+    #cardhubSidebarToggle{left:165px}
+    body.ch-compact #cardhubSidebarToggle{left:40px}
+}
+</style>
 </head>
 
 <body>
-
 <main class="dashboard">
-
     <header class="dashboard-header">
         <div>
             <p class="welcome-text">CardHub</p>
             <h1>Add Card</h1>
         </div>
-
         <button class="back-button" type="button"
-            onclick="window.location.href='cards.html'">←</button>
+            onclick="location.href='cards.html'">←</button>
     </header>
 
     <section class="page-section">
@@ -425,16 +202,14 @@
             <h2>Choose a card category</h2>
             <p>Select the category of the card you want to add.</p>
         </div>
-
         <div class="category-grid" id="categoryGrid"></div>
     </section>
 
     <section class="page-section template-panel" id="templatePanel">
         <div class="section-heading">
             <h2 id="templateHeading">Choose a card</h2>
-            <p>Select a template. You can edit its name and issuer in the next step.</p>
+            <p>Select a product. Check its official website for current details.</p>
         </div>
-
         <div class="template-grid" id="templateGrid"></div>
     </section>
 
@@ -447,12 +222,11 @@
         <div id="messageBox" class="message"></div>
 
         <p class="security-note">
-            Security: CardHub stores only the last four digits of your card number.
-            Never enter your CVV, PIN or OTP.
+            CardHub stores only the last four digits. Do not enter your full card
+            number, CVV, PIN or OTP.
         </p>
 
         <form id="addCardForm" class="add-card-form">
-
             <div class="form-group">
                 <label for="cardType">Card Category</label>
                 <input id="cardType" type="text" readonly required>
@@ -460,21 +234,18 @@
 
             <div class="form-group">
                 <label for="cardName">Card Name</label>
-                <input id="cardName" type="text"
-                    placeholder="Example: HDFC Millennia Credit Card" required>
+                <input id="cardName" type="text" required>
             </div>
 
             <div class="form-group">
                 <label for="issuer">Issuer / Provider</label>
-                <input id="issuer" type="text"
-                    placeholder="Example: HDFC Bank" required>
+                <input id="issuer" type="text" required>
             </div>
 
             <div class="form-group">
-                <label for="cardNumber">Card Number</label>
-                <input id="cardNumber" type="text"
-                    placeholder="Enter card number"
-                    maxlength="19" inputmode="numeric" autocomplete="off" required>
+                <label for="cardNumber">Last 4 digits</label>
+                <input id="cardNumber" type="text" inputmode="numeric"
+                    maxlength="4" pattern="[0-9]{4}" placeholder="1234" required>
             </div>
 
             <div class="form-row">
@@ -482,7 +253,6 @@
                     <label for="expiry">Expiry Date</label>
                     <input id="expiry" type="month">
                 </div>
-
                 <div class="form-group">
                     <label for="status">Card Status</label>
                     <select id="status">
@@ -494,430 +264,391 @@
 
             <div class="form-group">
                 <label for="notes">Notes</label>
-                <textarea id="notes"
-                    placeholder="Add notes about this card..."></textarea>
+                <textarea id="notes" placeholder="Add notes about this card..."></textarea>
             </div>
 
             <div class="form-buttons">
                 <button type="button" class="cancel-button"
-                    onclick="window.location.href='cards.html'">Cancel</button>
-
+                    onclick="location.href='cards.html'">Cancel</button>
                 <button type="submit" class="save-card-button" id="saveButton">
                     Save Card
                 </button>
             </div>
-
         </form>
     </section>
 
     <nav class="bottom-navigation">
         <button id="cardhubSidebarToggle" type="button"
             aria-label="Compact sidebar">‹</button>
-
-        <a href="dashboard.html" class="nav-item">
-            <span>⌂</span><p>Home</p>
-        </a>
-
-        <a href="cards.html" class="nav-item active">
-            <span>💳</span><p>Cards</p>
-        </a>
-
-        <a href="explore.html" class="nav-item">
-            <span>🔎</span><p>Explore</p>
-        </a>
-
-        <a href="transactions.html" class="nav-item">
-            <span>↕</span><p>Transactions</p>
-        </a>
-
-        <a href="profile.html" class="nav-item">
-            <span>👤</span><p>Profile</p>
-        </a>
+        <a href="dashboard.html" class="nav-item"><span>⌂</span><p>Home</p></a>
+        <a href="cards.html" class="nav-item active"><span>💳</span><p>Cards</p></a>
+        <a href="explore.html" class="nav-item"><span>🔎</span><p>Explore</p></a>
+        <a href="transactions.html" class="nav-item"><span>↕</span><p>Transactions</p></a>
+        <a href="profile.html" class="nav-item"><span>👤</span><p>Profile</p></a>
     </nav>
-
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* =========================================
-   SUPABASE CONFIGURATION
-   ========================================= */
-
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://wrsqhsuktqldnyjrbuma.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1-wC9ij9iOkR0txvg6j5bA_iXLPSj7";
 
-const params = new URLSearchParams(window.location.search);
-
+const params = new URLSearchParams(location.search);
 if (params.get("guest") === "1") {
     sessionStorage.setItem("cardhub_guest_mode", "true");
 }
-
 const isGuest = sessionStorage.getItem("cardhub_guest_mode") === "true";
 
-const supabaseClient = isGuest
-    ? null
-    : window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
+const supabaseClient = isGuest ? null :
+    window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-/* =========================================
-   CATEGORY DATA
-   10 editable starter templates per category
-   ========================================= */
-
+/* CATEGORY LIST */
 const categories = [
-    { id: "credit", name: "Credit Cards", icon: "💳", description: "Bank credit cards" },
-    { id: "debit", name: "Debit Cards", icon: "🏦", description: "Bank debit cards" },
-    { id: "prepaid", name: "Prepaid Cards", icon: "💰", description: "Prepaid payment cards" },
-    { id: "travel", name: "Forex / Travel Cards", icon: "✈️", description: "Travel and forex cards" },
-    { id: "transport", name: "Metro / Transport Cards", icon: "🚇", description: "Metro and transit cards" },
-    { id: "gift", name: "Gift Cards", icon: "🎁", description: "Gift and voucher cards" },
-    { id: "fuel", name: "Fuel Cards", icon: "⛽", description: "Fuel payment cards" },
-    { id: "shopping", name: "Shopping Cards", icon: "🛍️", description: "Shopping and store cards" }
+    {id:"credit",name:"Credit Cards",icon:"💳",description:"Bank credit cards"},
+    {id:"debit",name:"Debit Cards",icon:"🏦",description:"Bank debit cards"},
+    {id:"prepaid",name:"Prepaid Cards",icon:"💰",description:"Prepaid payment cards"},
+    {id:"travel",name:"Forex / Travel Cards",icon:"✈️",description:"Travel and forex cards"},
+    {id:"transport",name:"Metro / Transport Cards",icon:"🚇",description:"Metro and transit cards"},
+    {id:"gift",name:"Gift Cards",icon:"🎁",description:"Gift and voucher cards"},
+    {id:"fuel",name:"Fuel Cards",icon:"⛽",description:"Fuel payment cards"},
+    {id:"shopping",name:"Shopping Cards",icon:"🛍️",description:"Shopping and store cards"}
 ];
 
+/* PRODUCT CATALOGUE
+   Product availability and terms can change.
+   Verify details with the provider before applying.
+*/
+const CARD_CATALOG = {
+credit:[
+["HDFC Millennia Credit Card","HDFC Bank","Online shopping and cashback benefits","https://www.hdfcbank.com/personal/pay/cards/credit-cards"],
+["HDFC Regalia Gold","HDFC Bank","Premium rewards and travel benefits","https://www.hdfcbank.com/personal/pay/cards/credit-cards"],
+["Tata Neu Infinity","HDFC Bank","Tata Neu ecosystem rewards","https://www.hdfcbank.com/"],
+["Axis ACE Credit Card","Axis Bank","Cashback-focused credit card","https://www.axisbank.com/retail/cards/credit-card"],
+["Airtel Axis Bank Credit Card","Axis Bank","Airtel and utility payment benefits","https://www.axisbank.com/retail/cards/credit-card"],
+["SBI Cashback Credit Card","SBI Card","Online purchase cashback","https://www.sbicard.com/"],
+["SimplyCLICK SBI Card","SBI Card","Online shopping rewards","https://www.sbicard.com/"],
+["Amazon Pay ICICI Credit Card","ICICI Bank","Amazon shopping rewards","https://www.icicibank.com/personal-banking/cards/credit-card"],
+["ICICI Coral Credit Card","ICICI Bank","Lifestyle and shopping benefits","https://www.icicibank.com/personal-banking/cards/credit-card"],
+["ICICI HPCL Super Saver","ICICI Bank","HPCL fuel-related benefits","https://www.icicibank.com/personal-banking/cards/credit-card"]
+],
+debit:[
+["SBI Global International Debit Card","State Bank of India","International debit card variant","https://sbi.bank.in/"],
+["SBI Platinum International Debit Card","State Bank of India","Premium debit card variant","https://sbi.bank.in/"],
+["HDFC EasyShop Platinum Debit Card","HDFC Bank","Premium debit card","https://www.hdfcbank.com/personal/pay/cards/debit-cards"],
+["HDFC EasyShop Imperia Debit Card","HDFC Bank","Imperia banking debit card","https://www.hdfcbank.com/"],
+["ICICI Coral Debit Card","ICICI Bank","Lifestyle debit card","https://www.icicibank.com/personal-banking/cards/debit-card"],
+["ICICI Platinum Debit Card","ICICI Bank","Platinum debit card","https://www.icicibank.com/"],
+["Axis Burgundy Debit Card","Axis Bank","Burgundy banking debit card","https://www.axisbank.com/"],
+["Axis Priority Debit Card","Axis Bank","Priority banking debit card","https://www.axisbank.com/"],
+["Kotak Privy League Debit Card","Kotak Mahindra Bank","Premium banking debit card","https://www.kotak.com/"],
+["Canara Bank RuPay Platinum Debit Card","Canara Bank","RuPay Platinum debit card","https://canarabank.com/"]
+],
+prepaid:[
+["SBI Gift Card","State Bank of India","Prepaid gift card","https://sbi.bank.in/"],
+["SBI eZ Pay Card","State Bank of India","Prepaid payment card","https://sbi.bank.in/"],
+["ICICI Bank Pockets Prepaid Card","ICICI Bank","Prepaid card product; check availability","https://www.icicibank.com/"],
+["HDFC Bank GiftPlus Card","HDFC Bank","Prepaid gift card","https://www.hdfcbank.com/"],
+["HDFC ForexPlus Card","HDFC Bank","Prepaid foreign currency travel card","https://www.hdfcbank.com/"],
+["Axis Bank Multi-Currency Forex Card","Axis Bank","Prepaid multi-currency travel card","https://www.axisbank.com/"],
+["SBI Foreign Travel Card","State Bank of India","Prepaid foreign currency card","https://sbi.bank.in/"],
+["ICICI Bank Forex Prepaid Card","ICICI Bank","Prepaid travel currency card","https://www.icicibank.com/"],
+["BookMyForex Forex Card","BookMyForex","Multi-currency travel card","https://www.bookmyforex.com/"],
+["Thomas Cook Borderless Prepaid Card","Thomas Cook India","Multi-currency travel card","https://www.thomascook.in/"]
+],
+travel:[
+["Niyo Global Card","Niyo / Partner Bank","International debit card; check current issuing bank","https://www.goniyo.com/"],
+["HDFC ForexPlus Card","HDFC Bank","Foreign currency prepaid card","https://www.hdfcbank.com/"],
+["HDFC Multicurrency ForexPlus","HDFC Bank","Multi-currency travel card","https://www.hdfcbank.com/"],
+["Axis Bank Multi-Currency Forex Card","Axis Bank","Multi-currency prepaid travel card","https://www.axisbank.com/"],
+["SBI Foreign Travel Card","State Bank of India","Foreign currency travel card","https://sbi.bank.in/"],
+["ICICI Bank Forex Prepaid Card","ICICI Bank","Foreign currency prepaid card","https://www.icicibank.com/"],
+["BookMyForex Card","BookMyForex","Multi-currency forex card","https://www.bookmyforex.com/"],
+["Thomas Cook Borderless Card","Thomas Cook India","Multi-currency travel card","https://www.thomascook.in/"],
+["Federal Bank Scapia Credit Card","Federal Bank / Scapia","Travel rewards credit card","https://www.federal.bank.in/"],
+["IndusInd Bank Forex Card","IndusInd Bank","Foreign currency travel card; check current offering","https://www.indusind.com/"]
+],
+transport:[
+["SBI Nation First Transit Card","State Bank of India","NCMC-enabled transit prepaid card","https://sbi.bank.in/web/personal-banking/cards/prepaid/nation-first-transit-card"],
+["Indian Bank NCMC Debit Card","Indian Bank","NCMC-enabled RuPay debit card","https://www.indianbank.in/"],
+["Central Bank of India NCMC Card","Central Bank of India","NCMC card offering; check availability","https://centralbankofindia.co.in/"],
+["Canara Bank NCMC Debit Card","Canara Bank","NCMC-enabled debit card variant","https://canarabank.com/"],
+["Punjab National Bank NCMC Card","Punjab National Bank","NCMC card offering; check availability","https://pnbindia.in/"],
+["Bank of Baroda NCMC Card","Bank of Baroda","NCMC card offering; check availability","https://bankofbaroda.bank.in/"],
+["RuPay NCMC Contactless Card","RuPay / Participating Bank","Interoperable contactless transit card","https://www.rupay.co.in/"],
+["Ahmedabad Metro NCMC Card","Gujarat Metro Rail Corporation","Metro travel card; check current issuance","https://www.gujaratmetrorail.com/"],
+["Delhi Metro Smart Card","Delhi Metro Rail Corporation","Metro stored-value card","https://www.delhimetrorail.com/"],
+["Mumbai Metro Smart Card","Mumbai Metro","Metro travel card; check current availability","https://www.mmmocl.co.in/"]
+],
+gift:[
+["Amazon Pay E-Gift Card","Amazon India","Amazon gift balance","https://www.amazon.in/gift-card-store"],
+["Flipkart E-Gift Card","Flipkart","Flipkart shopping gift card","https://www.flipkart.com/account/giftcard"],
+["Myntra E-Gift Card","Myntra","Fashion and lifestyle gift card","https://www.myntra.com/"],
+["Google Play Gift Card","Google Play","Apps, games and digital content","https://play.google.com/"],
+["BigBasket Gift Card","BigBasket","Grocery shopping gift card","https://www.bigbasket.com/"],
+["Blinkit Gift Card","Blinkit","Quick-commerce gift voucher; check availability","https://blinkit.com/"],
+["Croma Gift Card","Croma","Electronics shopping gift card","https://www.croma.com/"],
+["Reliance Digital Gift Card","Reliance Digital","Electronics and appliances gift card","https://www.reliancedigital.in/"],
+["Tanishq Gift Card","Tanishq","Jewellery gift card","https://www.tanishq.co.in/"],
+["Swiggy Gift Voucher","Swiggy","Food and delivery gift voucher","https://www.swiggy.com/"]
+],
+fuel:[
+["BPCL SBI Card OCTANE","SBI Card / BPCL","BPCL fuel rewards credit card","https://www.sbicard.com/"],
+["BPCL SBI Card","SBI Card / BPCL","BPCL co-branded fuel credit card","https://www.sbicard.com/"],
+["IndianOil Axis Bank Credit Card","Axis Bank / IndianOil","IndianOil fuel benefits","https://www.axisbank.com/"],
+["IndianOil RBL Bank XTRA Credit Card","RBL Bank / IndianOil","Fuel-focused co-branded credit card","https://www.rblbank.com/"],
+["IndianOil Kotak Credit Card","Kotak Bank / IndianOil","IndianOil fuel rewards; check current availability","https://www.kotak.com/"],
+["ICICI HPCL Super Saver Credit Card","ICICI Bank / HPCL","HPCL fuel benefits","https://www.icicibank.com/"],
+["IDFC FIRST Power Credit Card","IDFC FIRST Bank / HPCL","Fuel and utility benefits","https://www.idfcfirstbank.com/"],
+["IDFC FIRST Power+ Credit Card","IDFC FIRST Bank / HPCL","Fuel-focused rewards card","https://www.idfcfirstbank.com/"],
+["Axis IndianOil Premium Credit Card","Axis Bank / IndianOil","Fuel and everyday spend benefits","https://www.axisbank.com/"],
+["HPCL Energie Credit Card","Bank of Baroda / HPCL","HPCL co-branded fuel card; check availability","https://www.bobcard.co.in/"]
+],
+shopping:[
+["Amazon Pay ICICI Credit Card","ICICI Bank / Amazon","Amazon shopping rewards","https://www.icicibank.com/"],
+["Flipkart Axis Bank Credit Card","Axis Bank / Flipkart","Flipkart shopping cashback","https://www.axisbank.com/"],
+["Flipkart SBI Credit Card","SBI Card / Flipkart","Flipkart shopping rewards; check availability","https://www.sbicard.com/"],
+["Myntra Kotak Credit Card","Kotak Bank / Myntra","Myntra shopping benefits; check availability","https://www.kotak.com/"],
+["Tata Neu Infinity","HDFC Bank / Tata Neu","Tata ecosystem rewards","https://www.hdfcbank.com/"],
+["Tata Neu Plus","HDFC Bank / Tata Neu","Tata ecosystem shopping rewards","https://www.hdfcbank.com/"],
+["SBI SimplyCLICK Credit Card","SBI Card","Online shopping rewards","https://www.sbicard.com/"],
+["SBI Cashback Credit Card","SBI Card","Online purchase cashback","https://www.sbicard.com/"],
+["HDFC Millennia Credit Card","HDFC Bank","Online shopping cashback benefits","https://www.hdfcbank.com/"],
+["Axis Bank Neo Credit Card","Axis Bank","Shopping and entertainment offers","https://www.axisbank.com/"]
+]
+};
+
+/* PAGE ELEMENTS */
 let selectedCategory = null;
-let selectedTemplate = null;
+let selectedProduct = null;
 
 const categoryGrid = document.getElementById("categoryGrid");
 const templatePanel = document.getElementById("templatePanel");
 const templateGrid = document.getElementById("templateGrid");
 const formPanel = document.getElementById("formPanel");
 
-/* =========================================
-   DISPLAY CATEGORIES
-   ========================================= */
+function showMessage(message,type){
+    const box=document.getElementById("messageBox");
+    box.textContent=message;
+    box.className="message visible "+type;
+}
 
-function renderCategories() {
-    categoryGrid.innerHTML = "";
-
-    categories.forEach(category => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "category-card";
-        button.dataset.category = category.id;
-
-        button.innerHTML = `
+/* RENDER CATEGORIES */
+function renderCategories(){
+    categoryGrid.innerHTML="";
+    categories.forEach(category=>{
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="category-card";
+        button.dataset.category=category.id;
+        button.innerHTML=`
             <span class="category-icon">${category.icon}</span>
             <strong>${category.name}</strong>
             <small>${category.description}</small>
         `;
-
-        button.addEventListener("click", () => {
-            selectCategory(category);
-        });
-
+        button.addEventListener("click",()=>selectCategory(category));
         categoryGrid.appendChild(button);
     });
 }
 
-/* =========================================
-   SELECT CATEGORY
-   ========================================= */
+/* SELECT CATEGORY */
+function selectCategory(category){
+    selectedCategory=category;
+    selectedProduct=null;
 
-function selectCategory(category) {
-    selectedCategory = category;
-    selectedTemplate = null;
-
-    document.querySelectorAll(".category-card").forEach(button => {
-        button.classList.toggle(
-            "selected",
-            button.dataset.category === category.id
-        );
+    document.querySelectorAll(".category-card").forEach(button=>{
+        button.classList.toggle("selected",button.dataset.category===category.id);
     });
 
-    document.getElementById("templateHeading").textContent =
-        "Choose a " + category.name + " template";
+    document.getElementById("templateHeading").textContent=
+        "Choose a "+category.name+" product";
 
-    renderTemplates();
-
+    renderProducts();
     templatePanel.classList.add("visible");
     formPanel.classList.remove("visible");
+    templatePanel.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-    templatePanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+/* RENDER PRODUCTS */
+function renderProducts(){
+    templateGrid.innerHTML="";
+    const products=CARD_CATALOG[selectedCategory.id]||[];
+
+    products.forEach((product,index)=>{
+        const [name,issuer,description,url]=product;
+        const card=document.createElement("article");
+        card.className="catalogue-item";
+
+        const heading=document.createElement("h3");
+        heading.textContent=name;
+
+        const details=document.createElement("p");
+        details.textContent=issuer+" • "+description;
+
+        const choose=document.createElement("button");
+        choose.type="button";
+        choose.textContent="Select this card";
+        choose.addEventListener("click",()=>selectProduct(product,choose));
+
+        const link=document.createElement("a");
+        link.href=url;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.textContent="Official provider website ↗";
+
+        card.append(heading,details,choose,link);
+        templateGrid.appendChild(card);
     });
 }
 
-/* =========================================
-   DISPLAY 10 TEMPLATES
-   ========================================= */
+/* SELECT PRODUCT */
+function selectProduct(product,button){
+    selectedProduct=product;
 
-function renderTemplates() {
-    templateGrid.innerHTML = "";
-
-    for (let i = 1; i <= 10; i++) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "template-button";
-        button.dataset.template = String(i);
-
-        const title = document.createElement("strong");
-        title.textContent = "Template " + i;
-
-        const subtitle = document.createElement("small");
-        subtitle.textContent = "Custom card entry";
-
-        button.append(title, subtitle);
-
-        button.addEventListener("click", () => {
-            selectTemplate(i, button);
-        });
-
-        templateGrid.appendChild(button);
-    }
-}
-
-/* =========================================
-   SELECT TEMPLATE
-   ========================================= */
-
-function selectTemplate(number, button) {
-    selectedTemplate = number;
-
-    document.querySelectorAll(".template-button").forEach(item => {
+    document.querySelectorAll(".catalogue-item button").forEach(item=>{
         item.classList.remove("selected");
     });
-
     button.classList.add("selected");
 
-    document.getElementById("cardType").value = selectedCategory.id;
-    document.getElementById("cardName").value = "";
-    document.getElementById("issuer").value = "";
-
-    document.getElementById("selectedCardLabel").textContent =
-        selectedCategory.name + " — Template " + number;
+    document.getElementById("cardType").value=selectedCategory.id;
+    document.getElementById("cardName").value=product[0];
+    document.getElementById("issuer").value=product[1];
+    document.getElementById("notes").value=product[2];
+    document.getElementById("selectedCardLabel").textContent=
+        product[0]+" — "+product[1];
 
     formPanel.classList.add("visible");
-
-    formPanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    document.getElementById("cardName").focus();
+    formPanel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-/* =========================================
-   MESSAGE DISPLAY
-   ========================================= */
+/* GUEST MODE STORAGE */
+function saveGuestCard(card){
+    let cards=[];
+    try{
+        cards=JSON.parse(sessionStorage.getItem("cardhub_demo_cards")||"[]");
+        if(!Array.isArray(cards))cards=[];
+    }catch{cards=[]}
 
-function showMessage(message, type) {
-    const box = document.getElementById("messageBox");
-
-    box.textContent = message;
-    box.className = "message visible " + type;
-}
-
-/* =========================================
-   CARD NUMBER FORMATTING
-   ========================================= */
-
-const cardNumberInput = document.getElementById("cardNumber");
-
-cardNumberInput.addEventListener("input", function() {
-    const digits = this.value.replace(/\D/g, "").slice(0, 19);
-    this.value = (digits.match(/.{1,4}/g) || []).join(" ");
-});
-
-/* =========================================
-   GUEST MODE STORAGE
-   ========================================= */
-
-function saveGuestCard(card) {
-    let cards = [];
-
-    try {
-        cards = JSON.parse(
-            sessionStorage.getItem("cardhub_demo_cards") || "[]"
-        );
-
-        if (!Array.isArray(cards)) cards = [];
-    } catch {
-        cards = [];
-    }
-
-    const duplicate = cards.some(item =>
-        String(item.name || "").toLowerCase() === card.name.toLowerCase()
+    const duplicate=cards.some(item=>
+        String(item.name||"").toLowerCase()===card.name.toLowerCase()
     );
-
-    if (duplicate) {
-        throw new Error("A card with this name already exists.");
-    }
+    if(duplicate)throw new Error("A card with this name already exists.");
 
     cards.push(card);
-
-    sessionStorage.setItem(
-        "cardhub_demo_cards",
-        JSON.stringify(cards)
-    );
+    sessionStorage.setItem("cardhub_demo_cards",JSON.stringify(cards));
 }
 
-/* =========================================
-   SUBMIT FORM
-   ========================================= */
+/* SUBMIT FORM */
+document.getElementById("addCardForm").addEventListener("submit",async event=>{
+    event.preventDefault();
 
-document.getElementById("addCardForm").addEventListener(
-    "submit",
-    async function(event) {
-        event.preventDefault();
+    const type=document.getElementById("cardType").value;
+    const name=document.getElementById("cardName").value.trim();
+    const issuer=document.getElementById("issuer").value.trim();
+    const last4=document.getElementById("cardNumber").value.trim();
+    const expiry=document.getElementById("expiry").value;
+    const status=document.getElementById("status").value;
+    const notes=document.getElementById("notes").value.trim();
 
-        const type = document.getElementById("cardType").value;
-        const name = document.getElementById("cardName").value.trim();
-        const issuer = document.getElementById("issuer").value.trim();
-
-        const number = cardNumberInput.value.replace(/\D/g, "");
-        const expiry = document.getElementById("expiry").value;
-        const status = document.getElementById("status").value;
-        const notes = document.getElementById("notes").value.trim();
-
-        if (!selectedCategory || !selectedTemplate) {
-            showMessage("Select a category and card template first.", "error");
-            return;
-        }
-
-        if (!type || !name || !issuer) {
-            showMessage("Complete all required fields.", "error");
-            return;
-        }
-
-        if (number.length < 12 || number.length > 19) {
-            showMessage("Enter a valid card number between 12 and 19 digits.", "error");
-            return;
-        }
-
-        const saveButton = document.getElementById("saveButton");
-        saveButton.disabled = true;
-        saveButton.textContent = "Saving...";
-
-        try {
-            const cardData = {
-                type,
-                name,
-                issuer,
-                number_last4: number.slice(-4),
-                expiry: expiry || null,
-                status,
-                notes: notes || null
-            };
-
-            if (isGuest) {
-                const guestCard = {
-                    id: "demo-card-" + Date.now(),
-                    ...cardData
-                };
-
-                saveGuestCard(guestCard);
-
-                alert("Demo card added for this session.");
-                window.location.href = "cards.html?guest=1";
-                return;
-            }
-
-            const {
-                data: { user },
-                error: userError
-            } = await supabaseClient.auth.getUser();
-
-            if (userError || !user) {
-                throw new Error("Please log in again before saving your card.");
-            }
-
-            const { data, error } = await supabaseClient
-                .from("cards")
-                .insert({
-                    user_id: user.id,
-                    ...cardData
-                })
-                .select()
-                .single();
-
-            if (error) throw error;
-
-            /* Keep the local card cache compatible with existing pages. */
-            let localCards = [];
-
-            try {
-                localCards = JSON.parse(
-                    localStorage.getItem("cardhubCards") || "[]"
-                );
-
-                if (!Array.isArray(localCards)) localCards = [];
-            } catch {
-                localCards = [];
-            }
-
-            localCards.push({
-                id: String(data.id),
-                ...cardData,
-                number: "••••" + number.slice(-4)
-            });
-
-            localStorage.setItem(
-                "cardhubCards",
-                JSON.stringify(localCards)
-            );
-
-            alert("Card added successfully!");
-
-            window.location.href =
-                "card-details.html?id=" +
-                encodeURIComponent(data.id);
-
-        } catch (error) {
-            console.error("Could not save card:", error);
-            showMessage(
-                error.message || "Could not save card. Please try again.",
-                "error"
-            );
-        } finally {
-            saveButton.disabled = false;
-            saveButton.textContent = "Save Card";
-        }
+    if(!selectedCategory||!selectedProduct){
+        showMessage("Select a category and product first.","error");
+        return;
     }
-);
+    if(!name||!issuer){
+        showMessage("Complete all required fields.","error");
+        return;
+    }
+    if(!/^[0-9]{4}$/.test(last4)){
+        showMessage("Enter exactly the last four digits.","error");
+        return;
+    }
 
-/* =========================================
-   SIDEBAR TOGGLE
-   ========================================= */
+    const saveButton=document.getElementById("saveButton");
+    saveButton.disabled=true;
+    saveButton.textContent="Saving...";
 
-(function() {
-    const key = "cardhub-sidebar-compact";
+    try{
+        const cardData={
+            type,
+            name,
+            issuer,
+            number_last4:last4,
+            expiry:expiry||null,
+            status,
+            notes:notes||null
+        };
 
-    if (localStorage.getItem(key) === "1") {
+        if(isGuest){
+            saveGuestCard({id:"demo-card-"+Date.now(),...cardData});
+            alert("Demo card added for this session.");
+            location.href="cards.html?guest=1";
+            return;
+        }
+
+        const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+        if(userError||!user){
+            throw new Error("Please log in again before saving your card.");
+        }
+
+        const {data,error}=await supabaseClient
+            .from("cards")
+            .insert({user_id:user.id,...cardData})
+            .select()
+            .single();
+
+        if(error)throw error;
+
+        let localCards=[];
+        try{
+            localCards=JSON.parse(localStorage.getItem("cardhubCards")||"[]");
+            if(!Array.isArray(localCards))localCards=[];
+        }catch{localCards=[]}
+
+        localCards.push({
+            id:String(data.id),
+            ...cardData,
+            number:"••••"+last4
+        });
+        localStorage.setItem("cardhubCards",JSON.stringify(localCards));
+
+        alert("Card added successfully!");
+        location.href="card-details.html?id="+encodeURIComponent(data.id);
+
+    }catch(error){
+        console.error("Could not save card:",error);
+        showMessage(error.message||"Could not save card. Please try again.","error");
+    }finally{
+        saveButton.disabled=false;
+        saveButton.textContent="Save Card";
+    }
+});
+
+/* SIDEBAR TOGGLE */
+(function(){
+    const key="cardhub-sidebar-compact";
+    if(localStorage.getItem(key)==="1"){
         document.body.classList.add("ch-compact");
     }
+    const button=document.getElementById("cardhubSidebarToggle");
 
-    const button = document.getElementById("cardhubSidebarToggle");
-
-    function syncButton() {
-        button.textContent =
-            document.body.classList.contains("ch-compact") ? "›" : "‹";
+    function syncButton(){
+        button.textContent=document.body.classList.contains("ch-compact")?"›":"‹";
     }
-
     syncButton();
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click",()=>{
         document.body.classList.toggle("ch-compact");
-
         localStorage.setItem(
             key,
-            document.body.classList.contains("ch-compact") ? "1" : "0"
+            document.body.classList.contains("ch-compact")?"1":"0"
         );
-
         syncButton();
     });
 })();
 
-/* =========================================
-   INITIALIZE
-   ========================================= */
-
+/* INITIALIZE */
 renderCategories();
 </script>
-
 </body>
 </html>
