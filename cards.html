@@ -77,32 +77,6 @@
 
     .add-button:hover { background: #5033b3; }
 
-    .guest-notice {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding: 14px 16px;
-      border: 1px solid #d9d1ff;
-      border-radius: 13px;
-      background: #f4f0ff;
-      color: #342563;
-    }
-
-    .guest-notice p { margin: 4px 0 0; color: #625b78; }
-
-    .guest-exit {
-      flex: 0 0 auto;
-      padding: 9px 13px;
-      border: 0;
-      border-radius: 9px;
-      background: #6041c1;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .toolbar {
       display: flex;
       align-items: center;
@@ -318,7 +292,6 @@
       .toolbar { align-items: flex-start; flex-direction: column; }
       .search-box { width: 100%; }
       .cards-grid { grid-template-columns: 1fr; }
-      .guest-notice { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
@@ -333,14 +306,6 @@
       </div>
       <a class="add-button" id="addCardLink" href="add-card.html">＋ Add Card</a>
     </header>
-
-    <aside class="guest-notice" id="guestNotice" hidden>
-      <div>
-        <strong>You’re exploring CardHub as a guest</strong>
-        <p>These are sample cards. Your real account and cards are not changed.</p>
-      </div>
-      <button class="guest-exit" id="exitGuestButton" type="button">Exit demo</button>
-    </aside>
 
     <div class="toolbar">
       <label class="search-box">
@@ -368,15 +333,7 @@
     const SUPABASE_URL = "https://wrsqhsuktqldnyjrbuma.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1-wC9ij9iOkR0txvg6j5bA_i1XLPSj7";
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("guest") === "1") {
-      sessionStorage.setItem("cardhub_guest_mode", "true");
-    }
-
-    const isGuest = sessionStorage.getItem("cardhub_guest_mode") === "true";
-    const supabaseClient = isGuest
-      ? null
-      : window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const cardsList = document.getElementById("myCardsList");
     const searchInput = document.getElementById("cardSearch");
@@ -386,45 +343,12 @@
     let allCards = [];
     let selectedFilter = "all";
 
-    const demoCards = [
-      {
-        id: "demo-card-1",
-        name: "Everyday Rewards",
-        issuer: "CardHub Bank",
-        type: "credit",
-        status: "active",
-        number_last4: "5464"
-      },
-      {
-        id: "demo-card-2",
-        name: "Travel Plus",
-        issuer: "Northstar Bank",
-        type: "debit",
-        status: "active",
-        number_last4: "2198"
-      },
-      {
-        id: "demo-card-3",
-        name: "Transit Pass",
-        issuer: "City Transit",
-        type: "transport",
-        status: "inactive",
-        number_last4: "8072"
-      }
-    ];
-
     function addText(parent, tag, text, className) {
       const element = document.createElement(tag);
       if (className) element.className = className;
       element.textContent = String(text ?? "");
       parent.appendChild(element);
       return element;
-    }
-
-    function guestUrl(path, query = {}) {
-      const params = new URLSearchParams(query);
-      if (isGuest) params.set("guest", "1");
-      return path + (params.size ? "?" + params.toString() : "");
     }
 
     function cardType(card) {
@@ -469,7 +393,7 @@
 
         if (!allCards.length) {
           const link = addText(message, "a", "Add a card");
-          link.href = guestUrl("add-card.html");
+          link.href = "add-card.html";
         }
 
         cardsList.replaceChildren(message);
@@ -486,7 +410,7 @@
         item.setAttribute("aria-label", `Open ${card.name || "card"} details`);
 
         const openCard = () => {
-          window.location.href = guestUrl("card-details.html", { id: card.id });
+          window.location.href = "card-details.html?id=" + encodeURIComponent(card.id);
         };
 
         item.addEventListener("click", openCard);
@@ -545,12 +469,6 @@
       addText(loading, "p", "Loading your cards…");
       cardsList.appendChild(loading);
 
-      if (isGuest) {
-        allCards = demoCards;
-        renderCards();
-        return;
-      }
-
       const { data: authData, error: authError } =
         await supabaseClient.auth.getUser();
 
@@ -594,16 +512,6 @@
 
         renderCards();
       });
-    });
-
-    if (isGuest) {
-      document.getElementById("guestNotice").hidden = false;
-      document.getElementById("addCardLink").href = guestUrl("add-card.html");
-    }
-
-    document.getElementById("exitGuestButton").addEventListener("click", () => {
-      sessionStorage.removeItem("cardhub_guest_mode");
-      window.location.href = "index.html";
     });
 
     loadCards().catch(error => {
