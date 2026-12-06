@@ -54,32 +54,6 @@
       font-size: 14px;
     }
 
-    .guest-notice {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding: 14px 16px;
-      border: 1px solid #d9d1ff;
-      border-radius: 13px;
-      background: #f4f0ff;
-      color: #342563;
-    }
-
-    .guest-notice p { margin: 4px 0 0; color: #625b78; }
-
-    .guest-exit {
-      flex: 0 0 auto;
-      padding: 9px 13px;
-      border: 0;
-      border-radius: 9px;
-      background: #6041c1;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -260,10 +234,6 @@
       .section-header h2 { font-size: 21px; }
       .action-card { width: calc(50% - 7px); }
     }
-
-    @media (max-width: 480px) {
-      .guest-notice { align-items: flex-start; flex-direction: column; }
-    }
   </style>
 </head>
 
@@ -275,14 +245,6 @@
         <h1 id="welcomeName">Welcome 👋</h1>
       </div>
     </header>
-
-    <aside class="guest-notice" id="guestNotice" hidden>
-      <div>
-        <strong>You’re exploring CardHub as a guest</strong>
-        <p>This demo uses sample data. Your real account and cards are not changed.</p>
-      </div>
-      <button class="guest-exit" id="exitGuestButton" type="button">Exit demo</button>
-    </aside>
 
     <section class="summary-grid" aria-label="Account summary">
       <article class="summary-card">
@@ -347,77 +309,8 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1-wC9ij9iOkR0txvg6j5bA_i1XLPSj7";
 
     const byId = id => document.getElementById(id);
-    const params = new URLSearchParams(window.location.search);
-    const guestRequested = params.get("guest") === "1";
 
-    if (guestRequested) {
-      sessionStorage.setItem("cardhub_guest_mode", "true");
-    }
-
-    const isGuest = sessionStorage.getItem("cardhub_guest_mode") === "true";
-
-    const demoCards = [
-      {
-        id: "demo-card-1",
-        name: "Everyday Rewards",
-        number_last4: "5464",
-        issuer: "CardHub Bank",
-        status: "active"
-      },
-      {
-        id: "demo-card-2",
-        name: "Travel Plus",
-        number_last4: "2198",
-        issuer: "Northstar Bank",
-        status: "active"
-      },
-      {
-        id: "demo-card-3",
-        name: "Backup Debit",
-        number_last4: "8072",
-        issuer: "City Bank",
-        status: "inactive"
-      }
-    ];
-
-    const demoTransactions = [
-      {
-        id: "demo-transaction-1",
-        merchant: "Fresh Market",
-        amount: 1840,
-        category: "Groceries",
-        transaction_date: "2026-11-23",
-        type: "expense"
-      },
-      {
-        id: "demo-transaction-2",
-        merchant: "Metro Travel",
-        amount: 620,
-        category: "Transport",
-        transaction_date: "2026-11-21",
-        type: "expense"
-      },
-      {
-        id: "demo-transaction-3",
-        merchant: "Cafe Corner",
-        amount: 390,
-        category: "Food",
-        transaction_date: "2026-11-19",
-        type: "expense"
-      },
-      {
-        id: "demo-transaction-4",
-        merchant: "Monthly allowance",
-        amount: 12000,
-        category: "Income",
-        transaction_date: "2026-11-15",
-        type: "income"
-      }
-    ];
-
-    const supabaseClient = isGuest
-      ? null
-      : window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     function makeText(tag, value, className) {
       const element = document.createElement(tag);
@@ -554,15 +447,6 @@
       container.replaceChildren(fragment);
     }
 
-    async function loadGuestDashboard() {
-      byId("welcomeText").textContent = "Guest demo";
-      byId("welcomeName").textContent = "Explore CardHub 👋";
-      byId("guestNotice").hidden = false;
-
-      renderCards(demoCards);
-      renderTransactions(demoTransactions);
-    }
-
     async function loadUserDashboard() {
       const { data, error } = await supabaseClient.auth.getUser();
 
@@ -620,12 +504,7 @@
       });
     });
 
-    byId("exitGuestButton").addEventListener("click", () => {
-      sessionStorage.removeItem("cardhub_guest_mode");
-      window.location.href = "index.html";
-    });
-
-    (isGuest ? loadGuestDashboard() : loadUserDashboard()).catch(error => {
+    loadUserDashboard().catch(error => {
       console.error("Dashboard error:", error);
       showMessage(byId("dashboardCards"), "Dashboard error", "Please refresh and try again.");
     });
