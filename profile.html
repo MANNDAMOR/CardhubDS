@@ -64,7 +64,11 @@
       box-shadow: 0 8px 24px #28204a0a;
     }
 
-    .panel h2 { margin: 0 0 17px; color: #292541; font-size: 18px; }
+    .panel h2 {
+      margin: 0 0 17px;
+      color: #292541;
+      font-size: 18px;
+    }
 
     .identity {
       display: flex;
@@ -86,10 +90,22 @@
     }
 
     .identity h2 { margin: 0 0 5px; }
-    .identity p { margin: 4px 0; color: #77788e; font-size: 13px; overflow-wrap: anywhere; }
+    .identity p {
+      margin: 4px 0;
+      color: #77788e;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
 
     .field { margin-bottom: 14px; }
-    .field label { display: block; margin-bottom: 6px; color: #45435e; font-size: 13px; font-weight: 600; }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #45435e;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
     .field input {
       width: 100%;
@@ -107,7 +123,10 @@
       border-color: #8068d1;
     }
 
-    .field input[readonly] { background: #f4f4f8; color: #77788e; }
+    .field input[readonly] {
+      background: #f4f4f8;
+      color: #77788e;
+    }
 
     .two-fields {
       display: grid;
@@ -136,8 +155,17 @@
       cursor: pointer;
     }
 
-    .button-primary { border-color: #6042c5; background: #6042c5; color: white; }
-    .button-danger { border-color: #f0d6dc; color: #ad3f54; }
+    .button-primary {
+      border-color: #6042c5;
+      background: #6042c5;
+      color: white;
+    }
+
+    .button-danger {
+      border-color: #f0d6dc;
+      color: #ad3f54;
+    }
+
     .button:disabled { opacity: .6; cursor: wait; }
 
     .status {
@@ -159,8 +187,18 @@
     }
 
     .preference-row:last-of-type { border-bottom: 0; }
-    .preference-row strong { display: block; color: #35324c; font-size: 13px; }
-    .preference-row span { display: block; margin-top: 4px; color: #77788e; font-size: 12px; }
+    .preference-row strong {
+      display: block;
+      color: #35324c;
+      font-size: 13px;
+    }
+
+    .preference-row span {
+      display: block;
+      margin-top: 4px;
+      color: #77788e;
+      font-size: 12px;
+    }
 
     .switch {
       position: relative;
@@ -196,15 +234,6 @@
       line-height: 1.5;
     }
 
-    .security-note {
-      padding: 13px;
-      border-radius: 11px;
-      background: #f5f2ff;
-      color: #62577f;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
     @media (max-width: 850px) {
       .profile-layout { grid-template-columns: 1fr; }
     }
@@ -228,7 +257,7 @@
 
     <div class="profile-layout">
       <div class="column">
-        <section class="panel identity">
+        <section class="panel identity" aria-label="Your profile">
           <div class="avatar" id="avatar" aria-hidden="true">U</div>
           <div>
             <h2 id="displayName">Loading profile…</h2>
@@ -245,6 +274,7 @@
               <label for="firstName">First name</label>
               <input id="firstName" autocomplete="given-name" maxlength="80">
             </div>
+
             <div class="field">
               <label for="lastName">Last name</label>
               <input id="lastName" autocomplete="family-name" maxlength="80">
@@ -258,13 +288,21 @@
 
           <div class="field">
             <label for="phone">Phone number</label>
-            <input id="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="+91 0000000000">
+            <input
+              id="phone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="25"
+              placeholder="+91 0000000000">
           </div>
 
           <div class="button-row">
-            <button class="button button-primary" id="saveProfileButton" type="submit">Save profile</button>
+            <button class="button button-primary" id="saveProfileButton" type="submit">
+              Save profile
+            </button>
           </div>
-          <p class="status" id="personalStatus" role="status"></p>
+
+          <p class="status" id="personalStatus" role="status" aria-live="polite"></p>
         </form>
 
         <form class="panel" id="passwordForm">
@@ -272,20 +310,32 @@
 
           <div class="field">
             <label for="newPassword">New password</label>
-            <input id="newPassword" type="password" autocomplete="new-password"
-              minlength="8" placeholder="At least 8 characters" required>
+            <input
+              id="newPassword"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="At least 8 characters"
+              required>
           </div>
 
           <div class="field">
             <label for="confirmPassword">Confirm new password</label>
-            <input id="confirmPassword" type="password" autocomplete="new-password"
-              minlength="8" required>
+            <input
+              id="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required>
           </div>
 
           <div class="button-row">
-            <button class="button button-primary" id="passwordButton" type="submit">Update password</button>
+            <button class="button button-primary" id="passwordButton" type="submit">
+              Update password
+            </button>
           </div>
-          <p class="status" id="securityStatus" role="status"></p>
+
+          <p class="status" id="securityStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
 
@@ -294,42 +344,64 @@
           <h2>Notification Preferences</h2>
 
           <div class="preference-row">
-            <div><strong>Payment alerts by email</strong><span>Saved on this device</span></div>
-            <button class="switch preference-switch" type="button" data-pref="paymentEmail"
-              role="switch" aria-checked="true" aria-label="Payment alerts by email"></button>
+            <div>
+              <strong>Payment alerts</strong>
+              <span>Email me about payment activity</span>
+            </div>
+            <button
+              class="switch preference-switch"
+              type="button"
+              data-pref="paymentEmail"
+              role="switch"
+              aria-checked="true"
+              aria-label="Payment alerts">
+            </button>
           </div>
 
           <div class="preference-row">
-            <div><strong>Budget alerts by email</strong><span>Saved on this device</span></div>
-            <button class="switch preference-switch" type="button" data-pref="budgetEmail"
-              role="switch" aria-checked="true" aria-label="Budget alerts by email"></button>
+            <div>
+              <strong>Budget alerts</strong>
+              <span>Email me when I reach a budget limit</span>
+            </div>
+            <button
+              class="switch preference-switch"
+              type="button"
+              data-pref="budgetEmail"
+              role="switch"
+              aria-checked="true"
+              aria-label="Budget alerts">
+            </button>
           </div>
 
           <div class="preference-row">
-            <div><strong>Security alerts by email</strong><span>Saved on this device</span></div>
-            <button class="switch preference-switch" type="button" data-pref="securityEmail"
-              role="switch" aria-checked="true" aria-label="Security alerts by email"></button>
+            <div>
+              <strong>Security alerts</strong>
+              <span>Email me about important account changes</span>
+            </div>
+            <button
+              class="switch preference-switch"
+              type="button"
+              data-pref="securityEmail"
+              role="switch"
+              aria-checked="true"
+              aria-label="Security alerts">
+            </button>
           </div>
 
-          <p class="info-note" id="notificationStatus" role="status"></p>
+          <p class="info-note" id="notificationStatus" role="status" aria-live="polite"></p>
         </section>
 
         <section class="panel">
           <h2>Account Security</h2>
-          <p class="security-note">
-            Two-factor authentication is not configured on this page. To use real two-factor
-            authentication, enable it in your Supabase Auth settings.
-          </p>
-          <div class="button-row">
-            <button class="button button-danger" id="signOutButton" type="button">Sign out of all devices</button>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>Connected Accounts</h2>
           <p class="info-note">
-            Social account linking is not configured yet. Connect a provider in Supabase Auth before adding sign-in buttons here.
+            Keep your account secure by using a strong, unique password.
           </p>
+
+          <div class="button-row">
+            <button class="button button-danger" id="signOutButton" type="button">
+              Sign out of all devices
+            </button>
+          </div>
         </section>
       </aside>
     </div>
@@ -337,8 +409,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = "https://wrsqhsuktqldnyjrbuma.supabase.co";
+    // Use the Supabase project URL and publishable key for your project.
+        const SUPABASE_URL = "https://wrsqhsuktqldnyjrbuma.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1-wC9ij9iOkR0txvg6j5bA_i1XLPSj7";
+
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_PUBLISHABLE_KEY
@@ -360,15 +434,20 @@
     }
 
     function profileName() {
-      return [byId("firstName").value.trim(), byId("lastName").value.trim()]
-        .filter(Boolean)
-        .join(" ") || currentUser?.email?.split("@")[0] || "CardHub User";
+      const firstName = byId("firstName").value.trim();
+      const lastName = byId("lastName").value.trim();
+
+      return [firstName, lastName].filter(Boolean).join(" ")
+        || currentUser?.email?.split("@")[0]
+        || "CardHub User";
     }
 
     function updateIdentity() {
       const name = profileName();
+
       byId("displayName").textContent = name;
       byId("displayEmail").textContent = currentUser?.email || "";
+
       byId("avatar").textContent = name
         .split(/\s+/)
         .filter(Boolean)
@@ -386,6 +465,7 @@
       }
 
       currentUser = data.user;
+
       const metadata = currentUser.user_metadata || {};
       const fullName = metadata.full_name || metadata.name || "";
       const nameParts = fullName.trim().split(/\s+/).filter(Boolean);
@@ -396,10 +476,10 @@
       byId("phone").value = metadata.phone || metadata.mobile || "";
 
       byId("joinedDate").textContent = currentUser.created_at
-        ? "Member since " + new Date(currentUser.created_at).toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "short"
-          })
+        ? "Member since " + new Date(currentUser.created_at).toLocaleDateString(
+            undefined,
+            { year: "numeric", month: "short" }
+          )
         : "";
 
       updateIdentity();
@@ -424,6 +504,7 @@
 
       const fullName = [firstName, lastName].filter(Boolean).join(" ");
       const button = byId("saveProfileButton");
+
       button.disabled = true;
       button.textContent = "Saving…";
 
@@ -433,24 +514,11 @@
             first_name: firstName,
             last_name: lastName,
             full_name: fullName,
-            phone: phone
+            phone
           }
         });
 
         if (error) throw error;
-
-        // This update matches the profiles table fields used by the existing page.
-        const { error: profileError } = await supabaseClient
-          .from("profiles")
-          .update({ full_name: fullName, mobile: phone || null })
-          .eq("id", currentUser.id);
-
-        if (profileError) {
-          console.warn("Profile table update failed:", profileError.message);
-          setStatus("personalStatus", "Account profile saved. The profiles table was not updated.", true);
-        } else {
-          setStatus("personalStatus", "Profile saved.");
-        }
 
         currentUser.user_metadata = {
           ...currentUser.user_metadata,
@@ -459,7 +527,9 @@
           full_name: fullName,
           phone
         };
+
         updateIdentity();
+        setStatus("personalStatus", "Profile saved.");
       } catch (error) {
         console.error("Profile save error:", error);
         setStatus("personalStatus", error.message || "Could not save profile.", true);
@@ -471,8 +541,11 @@
 
     function loadPreferences() {
       let saved = {};
+
       try {
-        saved = JSON.parse(localStorage.getItem("cardhubNotificationPreferences") || "{}");
+        saved = JSON.parse(
+          localStorage.getItem("cardhubNotificationPreferences") || "{}"
+        );
       } catch {
         saved = {};
       }
@@ -480,14 +553,18 @@
       const preferences = { ...preferenceDefaults, ...saved };
 
       document.querySelectorAll(".preference-switch").forEach(button => {
-        button.setAttribute("aria-checked", String(Boolean(preferences[button.dataset.pref])));
+        const key = button.dataset.pref;
+        button.setAttribute("aria-checked", String(Boolean(preferences[key])));
 
         button.addEventListener("click", () => {
-          preferences[button.dataset.pref] =
-            button.getAttribute("aria-checked") !== "true";
+          preferences[key] = button.getAttribute("aria-checked") !== "true";
+          button.setAttribute("aria-checked", String(preferences[key]));
 
-          button.setAttribute("aria-checked", String(preferences[button.dataset.pref]));
-          localStorage.setItem("cardhubNotificationPreferences", JSON.stringify(preferences));
+          localStorage.setItem(
+            "cardhubNotificationPreferences",
+            JSON.stringify(preferences)
+          );
+
           setStatus("notificationStatus", "Preference saved on this device.");
         });
       });
@@ -500,7 +577,11 @@
       const confirmation = byId("confirmPassword").value;
 
       if (password.length < 8) {
-        setStatus("securityStatus", "Use at least 8 characters for your password.", true);
+        setStatus(
+          "securityStatus",
+          "Use at least 8 characters for your password.",
+          true
+        );
         return;
       }
 
@@ -521,7 +602,11 @@
         setStatus("securityStatus", "Password updated.");
       } catch (error) {
         console.error("Password update error:", error);
-        setStatus("securityStatus", error.message || "Could not update password.", true);
+        setStatus(
+          "securityStatus",
+          error.message || "Could not update password.",
+          true
+        );
       } finally {
         button.disabled = false;
         button.textContent = "Update password";
@@ -546,6 +631,7 @@
     byId("signOutButton").addEventListener("click", signOutAll);
 
     loadPreferences();
+
     loadProfile().catch(error => {
       console.error("Profile load error:", error);
       setStatus("personalStatus", "Could not load your profile.", true);
