@@ -90,11 +90,6 @@
                     <span class="google-g">G</span>
                     Continue with Google
                 </button>
-
-                <button type="button" id="guestDemoButton" class="google-button">
-                    Explore as guest
-                </button>
-                <p>Try CardHub with sample data. No account needed.</p>
             </form>
 
             <p class="register-text">
@@ -115,12 +110,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/script.js"></script>
-<script>
-    document.getElementById("guestDemoButton").addEventListener("click", () => {
-        sessionStorage.setItem("cardhub_guest_mode", "true");
-        window.location.href = "dashboard.html?guest=1";
-    });
-</script>
 
 </body>
 </html>
